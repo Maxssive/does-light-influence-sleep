@@ -1,0 +1,13 @@
+{
+  "name": "does-light-influence-sleep",
+  "version": "1.0.0",
+  "description": "Gallaudet University STM 403-01/02 Senior Capstone website with MariaDB backend for waitlist and draft feedback",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "mariadb": "^3.4.0"
+  }
+}

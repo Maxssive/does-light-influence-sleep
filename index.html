@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Does Light Influence Sleep? | Gallaudet University Senior Capstone</title>
+  <meta name="description" content="Preliminary student research project at Gallaudet University (STM 403-01/02) exploring whether reducing light exposure improves college students' sleep.">
+
+  <!-- Google Fonts: Space Grotesk (headings) and Inter (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Sticky Top Navigation -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#hero" class="brand" aria-label="Does Light Influence Sleep? Home">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M14.5 3.5A8.5 8.5 0 1 0 20.5 16a7 7 0 0 1-6-12.5Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="17.5" cy="6.5" r="2" fill="#F2A541"/>
+          </svg>
+        </span>
+        <span class="brand-text">Light &amp; Sleep</span>
+      </a>
+
+      <div class="header-controls">
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to light mode" aria-pressed="false">
+          <span class="theme-icon theme-icon-sun" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+              <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2"/>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="theme-icon theme-icon-moon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+              <path d="M20.354 15.354A9 9 0 0 1 8.646 3.646 9.003 9.003 0 0 0 12 21a9.003 9.003 0 0 0 8.354-5.646Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span class="theme-label">Light</span>
+        </button>
+
+        <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation menu">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+
+      <nav class="primary-nav" id="primary-nav" aria-label="Page sections">
+        <ul class="nav-list">
+          <li><a href="#why-it-matters">Why It Matters</a></li>
+          <li><a href="#basics">Basics</a></li>
+          <li><a href="#research">Research</a></li>
+          <li><a href="#gap">The Gap</a></li>
+          <li><a href="#our-study">Our Study</a></li>
+          <li><a href="#status">Status</a></li>
+          <li><a href="#feedback">Feedback</a></li>
+          <li><a href="#results">Results</a></li>
+          <li><a href="#tips">Tips</a></li>
+          <li><a href="#privacy">Privacy</a></li>
+          <li><a href="#team">Team</a></li>
+          <li><a href="#references">References</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- 1. HERO -->
+    <section class="hero" id="hero" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <p class="badge-prelim">
+            <span class="badge-dot" aria-hidden="true"></span>
+            Preliminary project &bull; No results yet
+          </p>
+          <h1 id="hero-title">Does Light Influence Sleep?</h1>
+          <p class="hero-question">
+            Does reducing light exposure improve students' sleep at Gallaudet?
+          </p>
+          <p class="hero-meta">
+            STM 403-01/02 Senior Capstone Project &bull; Gallaudet University
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#survey-link" id="survey-link" aria-describedby="survey-status-note">
+              <span>Take the survey</span>
+              <span class="btn-tag">Coming soon</span>
+            </a>
+            <a class="btn btn-secondary" href="#feedback">
+              Give feedback on the draft
+            </a>
+          </div>
+          <p class="hero-note" id="survey-status-note">
+            The survey is still in draft form and has not formally launched yet.
+          </p>
+        </div>
+
+        <div class="hero-visual">
+          <!-- Visual night-to-sunrise diagram -->
+          <figure class="visual-card night-sun-diagram">
+            <svg viewBox="0 0 360 220" class="diagram-svg" role="img" aria-labelledby="hero-diagram-title hero-diagram-desc">
+              <title id="hero-diagram-title">Nighttime light to morning sun diagram</title>
+              <desc id="hero-diagram-desc">A visual comparison showing dim darkness with a moon on the left and warm morning sun on the right, highlighting bedroom light sources like curtains, TV, and phone screens.</desc>
+              <defs>
+                <linearGradient id="skySplit" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#0E182D"/>
+                  <stop offset="60%" stop-color="#1D335B"/>
+                  <stop offset="100%" stop-color="#F2A541" stop-opacity="0.45"/>
+                </linearGradient>
+              </defs>
+              <rect x="8" y="8" width="344" height="204" rx="16" fill="url(#skySplit)" stroke="#8FB4E3" stroke-opacity="0.35" stroke-width="1.5"/>
+              <!-- Night moon & stars -->
+              <path d="M72 44a22 22 0 1 0 24 28 18 18 0 0 1-24-28Z" fill="#F5F0E6"/>
+              <circle cx="44" cy="40" r="2.2" fill="#8FB4E3"/>
+              <circle cx="116" cy="48" r="1.8" fill="#8FB4E3"/>
+              <circle cx="128" cy="76" r="2.2" fill="#F5F0E6" opacity="0.7"/>
+              <!-- Morning sun -->
+              <circle cx="290" cy="64" r="22" fill="#F2A541"/>
+              <path d="M290 28v8M290 92v8M254 64h8M318 64h8M265 39l6 6M309 83l6 6M265 89l6-6M309 45l6-6" stroke="#F2A541" stroke-width="2.5" stroke-linecap="round"/>
+              <!-- Bedroom outline -->
+              <rect x="38" y="128" width="110" height="58" rx="8" fill="#14213D" stroke="#8FB4E3" stroke-width="1.5"/>
+              <rect x="48" y="138" width="28" height="16" rx="4" fill="#8FB4E3" opacity="0.4"/>
+              <rect x="44" y="156" width="98" height="22" rx="4" fill="#233763"/>
+              <text x="93" y="118" text-anchor="middle" fill="#F5F0E6" font-size="11" font-family="Inter, sans-serif">Dark Sleep Space</text>
+
+              <!-- Light sources side -->
+              <rect x="212" y="128" width="110" height="58" rx="8" fill="#14213D" stroke="#F2A541" stroke-width="1.5"/>
+              <rect x="226" y="140" width="38" height="24" rx="3" fill="#8FB4E3" opacity="0.75"/>
+              <rect x="278" y="142" width="16" height="26" rx="3" fill="#F2A541" opacity="0.85"/>
+              <circle cx="308" cy="166" r="4" fill="#F2A541"/>
+              <text x="267" y="118" text-anchor="middle" fill="#F5F0E6" font-size="11" font-family="Inter, sans-serif">TV, Screens &amp; LEDs</text>
+
+              <!-- Arrow between -->
+              <path d="M162 157h36m-7-5 7 5-7 5" stroke="#F2A541" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <figcaption>Visual guide: Comparing dark sleep rooms with rooms that have TVs, screens, LEDs, and morning sun.</figcaption>
+          </figure>
+
+          <!-- ASL Video Summary Placeholder (Deaf-friendly visual-first design) -->
+          <figure class="asl-placeholder" aria-labelledby="asl-caption">
+            <div class="asl-frame">
+              <div class="asl-icon" aria-hidden="true">
+                <svg width="36" height="36" viewBox="0 0 24 24" fill="none">
+                  <rect x="2" y="5" width="14" height="14" rx="2.5" stroke="currentColor" stroke-width="1.8"/>
+                  <path d="m16 10 6-3v10l-6-3v-4Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+                  <circle cx="9" cy="12" r="2.2" fill="#F2A541"/>
+                </svg>
+              </div>
+              <p class="asl-title">ASL Video Summary</p>
+              <p class="asl-status">ASL summary coming soon</p>
+              <p class="asl-text-equiv">
+                Text equivalent: This preliminary senior capstone project at Gallaudet University asks if reducing bedroom light helps college students sleep better.
+              </p>
+            </div>
+            <figcaption id="asl-caption" class="sr-only">Placeholder for an optional American Sign Language video summary. Text equivalent is shown above.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. WHY IT MATTERS -->
+    <section class="section" id="why-it-matters" aria-labelledby="why-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Why it matters</p>
+          <h2 id="why-title">Light stays in the room even when your eyes are shut</h2>
+          <p class="section-lead">
+            Many dorm rooms and bedrooms stay lit at night. TVs, colored LED strips, nightlights, phone screens, and early morning sun all reach your eyes and skin.
+          </p>
+        </div>
+
+        <div class="card-grid cols-3 reveal">
+          <article class="info-card">
+            <div class="card-icon" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                <rect x="2" y="5" width="20" height="13" rx="2" stroke="currentColor" stroke-width="1.8"/>
+                <path d="M8 21h8M12 18v3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3>TVs &amp; Screens</h3>
+            <p>Leaving a TV on or scrolling before bed sends bright light straight to your eyes right before sleep.</p>
+          </article>
+
+          <article class="info-card">
+            <div class="card-icon" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                <path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.8 10.6c.5.4.8 1 .8 1.6V16h6v-.8c0-.6.3-1.2.8-1.6A6 6 0 0 0 12 3Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h3>LEDs &amp; Morning Sun</h3>
+            <p>Tiny charger lights, LED strips, and sunlight through thin curtains can signal "daytime" to your brain.</p>
+          </article>
+
+          <article class="info-card highlight-border">
+            <div class="card-icon" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                <path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h3>Hidden Effects</h3>
+            <p>You can wake up feeling rested while light still made your sleep shallower or raised your heart rate overnight.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. LIGHT AND SLEEP BASICS -->
+    <section class="section section-alt" id="basics" aria-labelledby="basics-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Light and sleep basics</p>
+          <h2 id="basics-title">Four key terms in plain words</h2>
+          <p class="section-lead">
+            Here are the four science ideas behind our project. No background in biology is needed.
+          </p>
+        </div>
+
+        <div class="card-grid cols-2 reveal">
+          <article class="term-card">
+            <div class="term-header">
+              <span class="card-icon" aria-hidden="true">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                  <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/>
+                  <path d="M12 7v5l3 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                </svg>
+              </span>
+              <h3>Circadian rhythm</h3>
+            </div>
+            <p class="term-def">Your body's 24-hour internal clock. Light in the morning tells it to wake up, and darkness at night tells it to wind down.</p>
+          </article>
+
+          <article class="term-card">
+            <div class="term-header">
+              <span class="card-icon" aria-hidden="true">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                  <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.8"/>
+                  <path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                </svg>
+              </span>
+              <h3>Lux</h3>
+            </div>
+            <p class="term-def">A unit that measures how bright light is in a space. A dark room is near 0 lux, a dim hallway is around 100 lux, and daylight is thousands of lux.</p>
+          </article>
+
+          <article class="term-card">
+            <div class="term-header">
+              <span class="card-icon" aria-hidden="true">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                  <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              <h3>Melatonin</h3>
+            </div>
+            <p class="term-def">A natural hormone your brain releases when it gets dark. Melatonin prepares your body for sleep, and bright light slows it down.</p>
+          </article>
+
+          <article class="term-card">
+            <div class="term-header">
+              <span class="card-icon" aria-hidden="true">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                  <rect x="4" y="4" width="16" height="16" rx="2" stroke="currentColor" stroke-width="1.8"/>
+                  <path d="M8 9h8M8 13h5M8 17h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                </svg>
+              </span>
+              <h3>Cross-sectional survey</h3>
+            </div>
+            <p class="term-def">A one-time snapshot survey given at a single point in time. It can show links between habits and sleep, not cause and effect.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. WHAT THE RESEARCH SAYS -->
+    <!--
+      DEVELOPER VERIFICATION NOTE:
+      Each statistic below needs verification against its primary original source before final publication:
+      1. ~100 lux during sleep -> higher heart rate & insulin resistance (NHLBI, 2022; NPR/Stone, 2022 — verify original Northwestern study by Mason et al., 2022).
+      2. 7 to 9 hours recommended for college students (cited in Sargent, 2017 — verify original National Sleep Foundation / AASM recommendation).
+      3. ~70% report not getting enough sleep & nearly 70% get only 5 to 7 hours (cited in Gutierrez, 2002 via Sargent, 2017; also USC VCE page — verify original Gutierrez, 2002 primary study and USC VCE citation).
+      4. Brief blue light late in the day -> delayed melatonin & up to 2-hour delay in sleep time (Education Week / Sparks, 2013 — verify original study cited in the Education Week article).
+      5. 2013 study (Cho, Joo and Hong) -> sleeping with light on caused shallow sleep & more waking (reported in UNC Charlotte journal article — verify original Cho, Joo, & Hong, 2013 paper).
+    -->
+    <section class="section" id="research" aria-labelledby="research-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">What the research says</p>
+          <h2 id="research-title">Facts and statistics</h2>
+          <p class="section-lead">
+            Past studies show that bedroom light and college sleep habits are closely linked.
+          </p>
+        </div>
+
+        <div class="stats-grid reveal">
+          <article class="stat-card">
+            <p class="stat-number">
+              <span aria-hidden="true">~</span><span class="count-up" data-target="100">100</span> <span class="stat-unit">lux</span>
+            </p>
+            <p class="stat-text">
+              Around 100 lux of light during sleep was linked to higher heart rate and <strong>insulin resistance</strong> (when the body has a harder time using sugar for energy).
+            </p>
+            <p class="stat-source">
+              Source: <a href="#ref-nhlbi">NHLBI (2022)</a>; <a href="#ref-stone">NPR / Stone (2022)</a>
+            </p>
+          </article>
+
+          <article class="stat-card">
+            <p class="stat-number">
+              <span class="count-up" data-target="7">7</span>&ndash;<span class="count-up" data-target="9">9</span> <span class="stat-unit">hrs</span>
+            </p>
+            <p class="stat-text">
+              Experts recommend 7 to 9 hours of sleep each night for college students.
+            </p>
+            <p class="stat-source">
+              Source: <a href="#ref-sargent">Cited in Sargent (2017)</a>, Minnesota State University, Mankato
+            </p>
+          </article>
+
+          <article class="stat-card">
+            <p class="stat-number">
+              <span aria-hidden="true">~</span><span class="count-up" data-target="70">70</span><span class="stat-unit">%</span>
+            </p>
+            <p class="stat-text">
+              About 70% of college students say they do not get enough sleep, and nearly 70% get only 5 to 7 hours.
+            </p>
+            <p class="stat-source">
+              Source: <a href="#ref-sargent">Gutierrez (2002), via Sargent (2017)</a>; USC VCE page
+            </p>
+          </article>
+
+          <article class="stat-card">
+            <p class="stat-number">
+              Up to <span class="count-up" data-target="2">2</span> <span class="stat-unit">hrs</span>
+            </p>
+            <p class="stat-text">
+              College students exposed to brief <strong>blue light</strong> (bright screen-type light) late in the day showed delayed melatonin and up to a 2-hour delay in sleep time.
+            </p>
+            <p class="stat-source">
+              Source: <a href="#ref-sparks">Education Week (Sparks, 2013)</a>
+            </p>
+          </article>
+
+          <article class="stat-card stat-card-wide">
+            <p class="stat-number">
+              <span class="count-up" data-target="2013">2013</span> <span class="stat-unit">study</span>
+            </p>
+            <p class="stat-text">
+              A 2013 study by Cho, Joo, and Hong found that sleeping with the light on caused shallow sleep and more waking during the night.
+            </p>
+            <p class="stat-source">
+              Source: Reported in a University of North Carolina at Charlotte journal article
+            </p>
+          </article>
+        </div>
+
+        <p class="verification-note reveal">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/>
+            <path d="M12 8v5M12 16.5v.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <span>Some of these figures come from secondary sources. We are verifying them against the original studies.</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- 5. THE GAP -->
+    <section class="section section-alt" id="gap" aria-labelledby="gap-title">
+      <div class="container">
+        <div class="gap-layout reveal">
+          <div class="gap-copy">
+            <p class="eyebrow">The gap</p>
+            <h2 id="gap-title">What is missing in existing research?</h2>
+            <p>
+              Most light-and-sleep studies focus on the general public, older adults, or shift workers (Zhao et al., 2025). Few studies ask how college students' bedroom lighting at night affects their sleep.
+            </p>
+            <p class="gap-callout">
+              <strong>We could not find a statistic for how many college students sleep with a light or TV on.</strong> Our survey at Gallaudet University is meant to help answer this question.
+            </p>
+          </div>
+          <figure class="visual-card gap-visual">
+            <svg viewBox="0 0 320 200" class="diagram-svg" role="img" aria-labelledby="gap-svg-title gap-svg-desc">
+              <title id="gap-svg-title">Research focus gap diagram</title>
+              <desc id="gap-svg-desc">Three filled circles representing well-studied groups (general public, older adults, shift workers) and one dashed outline circle with a question mark for college students' bedroom lighting.</desc>
+              <circle cx="80" cy="60" r="42" fill="#8FB4E3" fill-opacity="0.2" stroke="#8FB4E3" stroke-width="1.8"/>
+              <text x="80" y="56" text-anchor="middle" fill="currentColor" font-size="11" font-family="Inter, sans-serif">General</text>
+              <text x="80" y="71" text-anchor="middle" fill="currentColor" font-size="11" font-family="Inter, sans-serif">Public</text>
+
+              <circle cx="176" cy="60" r="42" fill="#8FB4E3" fill-opacity="0.2" stroke="#8FB4E3" stroke-width="1.8"/>
+              <text x="176" y="56" text-anchor="middle" fill="currentColor" font-size="11" font-family="Inter, sans-serif">Older</text>
+              <text x="176" y="71" text-anchor="middle" fill="currentColor" font-size="11" font-family="Inter, sans-serif">Adults</text>
+
+              <circle cx="80" cy="146" r="42" fill="#8FB4E3" fill-opacity="0.2" stroke="#8FB4E3" stroke-width="1.8"/>
+              <text x="80" y="142" text-anchor="middle" fill="currentColor" font-size="11" font-family="Inter, sans-serif">Shift</text>
+              <text x="80" y="157" text-anchor="middle" fill="currentColor" font-size="11" font-family="Inter, sans-serif">Workers</text>
+
+              <circle cx="206" cy="140" r="50" fill="#F2A541" fill-opacity="0.16" stroke="#F2A541" stroke-width="2" stroke-dasharray="5 4"/>
+              <text x="206" y="130" text-anchor="middle" fill="#F2A541" font-size="20" font-weight="700" font-family="Space Grotesk, sans-serif">?</text>
+              <text x="206" y="149" text-anchor="middle" fill="currentColor" font-size="10.5" font-weight="600" font-family="Inter, sans-serif">College Students'</text>
+              <text x="206" y="163" text-anchor="middle" fill="currentColor" font-size="10.5" font-weight="600" font-family="Inter, sans-serif">Night Lighting</text>
+            </svg>
+            <figcaption>Most studies cover adults and shift workers. College student night lighting is the gap we are studying.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. OUR STUDY -->
+    <section class="section" id="our-study" aria-labelledby="study-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Our study</p>
+          <h2 id="study-title">How our Gallaudet capstone works</h2>
+          <p class="study-question-box">
+            <strong>Research question:</strong> Does reducing light exposure improve students' sleep at Gallaudet?
+          </p>
+        </div>
+
+        <!-- Four Objectives -->
+        <div class="study-block reveal">
+          <h3>Four project objectives</h3>
+          <ol class="objectives-grid">
+            <li>
+              <span class="obj-num" aria-hidden="true">1</span>
+              <p>Find out how many Gallaudet students reduce their light exposure.</p>
+            </li>
+            <li>
+              <span class="obj-num" aria-hidden="true">2</span>
+              <p>Compare sleep of students who do and do not reduce light.</p>
+            </li>
+            <li>
+              <span class="obj-num" aria-hidden="true">3</span>
+              <p>Look at how TV, LED color, nightlights, screens, and morning sun relate to sleep.</p>
+            </li>
+            <li>
+              <span class="obj-num" aria-hidden="true">4</span>
+              <p>Give simple, low-cost guidance students can use right away.</p>
+            </li>
+          </ol>
+        </div>
+
+        <!-- Method, Survey Topics, and Limits -->
+        <div class="card-grid cols-2 reveal">
+          <article class="info-card">
+            <h3>Method &amp; survey topics</h3>
+            <p>
+              We are building an anonymous, voluntary online survey for Gallaudet students only. We will compare two groups: students who reduce light vs. those who do not.
+            </p>
+            <ul class="clean-list">
+              <li><strong>Light reduction:</strong> curtains, eye mask, turning lights off.</li>
+              <li><strong>Sleep environment:</strong> TV, LED color, nightlight, screens, morning sun.</li>
+              <li><strong>Sleep rating:</strong> how students rate their own sleep quality.</li>
+              <li><strong>Other factors:</strong> stress, sleep timing, caffeine, and housemates.</li>
+            </ul>
+            <p class="small-note">
+              Because this is a one-time survey, it can show links between light and sleep, not cause and effect.
+            </p>
+          </article>
+
+          <article class="info-card">
+            <h3>Study limits</h3>
+            <p>Every study has limits. We will note these clearly when we share our final report:</p>
+            <ul class="clean-list">
+              <li><strong>Self-reported answers:</strong> What people remember about their sleep may differ from sleep monitor data.</li>
+              <li><strong>Volunteer sample:</strong> Students who choose to take the survey may not represent every student at Gallaudet.</li>
+              <li><strong>Other sleep factors:</strong> Stress, caffeine, and schedules also affect sleep alongside light.</li>
+            </ul>
+          </article>
+        </div>
+
+        <!-- 5-Phase Timeline -->
+        <div class="study-block reveal">
+          <h3>Five project phases</h3>
+          <ol class="timeline" aria-label="Five project phases">
+            <li class="timeline-item is-active">
+              <span class="phase-badge">Phase 1</span>
+              <h4>Literature review &amp; draft survey</h4>
+              <p>Read past studies and write the first survey draft.</p>
+            </li>
+            <li class="timeline-item is-next">
+              <span class="phase-badge">Phase 2</span>
+              <h4>Consult tutor, pilot, revise</h4>
+              <p>Review with our tutor, test with a small group, and improve questions.</p>
+            </li>
+            <li class="timeline-item">
+              <span class="phase-badge">Phase 3</span>
+              <h4>Distribute survey &amp; build website</h4>
+              <p>Open the anonymous survey to Gallaudet students and prepare this site.</p>
+            </li>
+            <li class="timeline-item">
+              <span class="phase-badge">Phase 4</span>
+              <h4>Close survey, analyze, make graphs</h4>
+              <p>Combine responses, compare groups, and create clear charts.</p>
+            </li>
+            <li class="timeline-item">
+              <span class="phase-badge">Phase 5</span>
+              <h4>Poster, website, guidance, presentation</h4>
+              <p>Share final findings, simple sleep tips, and capstone presentation.</p>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. WHERE WE ARE NOW -->
+    <section class="section section-alt" id="status" aria-labelledby="status-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Where we are now</p>
+          <h2 id="status-title">Current project status: Preliminary</h2>
+          <p class="section-lead">
+            We want to be clear about what is finished and what has not started yet.
+          </p>
+        </div>
+
+        <div class="card-grid cols-3 reveal">
+          <article class="status-card status-done">
+            <div class="status-tag">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="m5 13 4 4L19 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span>What has happened</span>
+            </div>
+            <h3>Early draft shared in person</h3>
+            <p>We wrote the first survey draft and shared it in person with a few individuals to get early feedback on wording.</p>
+          </article>
+
+          <article class="status-card status-pending">
+            <div class="status-tag">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/>
+                <path d="M9 9l6 6M15 9l-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+              <span>What has not happened</span>
+            </div>
+            <h3>No formal launch or results yet</h3>
+            <p>The online survey has not formally launched. We have no survey results yet (responses collected: <strong>[to be determined]</strong>).</p>
+          </article>
+
+          <article class="status-card status-next">
+            <div class="status-tag">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span>What's next</span>
+            </div>
+            <h3>Tutor review, pilot, and launch</h3>
+            <p>Next, we will meet with our tutor, run a small pilot test, revise any confusing items, and launch the survey.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. JOIN THE WAITLIST / GIVE FEEDBACK ON THE DRAFT -->
+    <section class="section" id="feedback" aria-labelledby="feedback-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Get involved</p>
+          <h2 id="feedback-title">Join the waitlist or give feedback on the draft</h2>
+          <p class="section-lead">
+            Want to know when the survey opens, or help us make the draft clearer? Use either card below.
+          </p>
+        </div>
+
+        <!--
+          DEVELOPER NOTE - BACKEND CONNECTION:
+          Both forms post to /api/waitlist and /api/feedback (handled by server.js and saved in MariaDB).
+          Start the server with `npm start` (and ensure MariaDB is running) so form submissions are saved.
+        -->
+        <div class="feedback-grid reveal">
+          <!-- Card 1: Waitlist -->
+          <article class="form-card">
+            <h3>Get notified when the survey opens</h3>
+            <form id="waitlist-form" action="/api/waitlist" method="POST" novalidate>
+              <div class="form-group">
+                <label for="waitlist-email">Email address</label>
+                <p class="field-help" id="waitlist-email-help">
+                  Optional. Used only to tell you when the survey opens. Your survey answers will stay anonymous and will not be linked to this email.
+                </p>
+                <input
+                  type="email"
+                  id="waitlist-email"
+                  name="email"
+                  autocomplete="email"
+                  placeholder="you@gallaudet.edu"
+                  aria-describedby="waitlist-email-help waitlist-email-error"
+                >
+                <p class="field-error" id="waitlist-email-error" role="alert" hidden></p>
+              </div>
+
+              <div class="form-group checkbox-group">
+                <label class="checkbox-label" for="waitlist-student">
+                  <input type="checkbox" id="waitlist-student" name="gallaudet_student" value="yes">
+                  <span>I am a Gallaudet student (optional)</span>
+                </label>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-full">Notify me</button>
+
+              <p class="privacy-inline">Voluntary. Skip anything you want. We only share combined results.</p>
+
+              <div class="form-status" id="waitlist-status" role="status" aria-live="polite" hidden></div>
+            </form>
+          </article>
+
+          <!-- Card 2: Draft Feedback -->
+          <article class="form-card">
+            <h3>Tell us what you think of the draft survey</h3>
+            <p class="privacy-note-banner">Please do not include personal information.</p>
+
+            <form id="draft-feedback-form" action="/api/feedback" method="POST" novalidate>
+              <fieldset class="form-group" id="confusing-fieldset" aria-describedby="confusing-error">
+                <legend>Was anything confusing? <span class="req-tag">(required)</span></legend>
+                <div class="radio-row">
+                  <label class="radio-pill">
+                    <input type="radio" name="was_confusing" value="yes">
+                    <span>Yes</span>
+                  </label>
+                  <label class="radio-pill">
+                    <input type="radio" name="was_confusing" value="no">
+                    <span>No</span>
+                  </label>
+                  <label class="radio-pill">
+                    <input type="radio" name="was_confusing" value="not_sure">
+                    <span>Not sure</span>
+                  </label>
+                </div>
+                <p class="field-error" id="confusing-error" role="alert" hidden></p>
+              </fieldset>
+
+              <div class="form-group">
+                <label for="confusing-details">Which question was confusing, or what is missing?</label>
+                <textarea
+                  id="confusing-details"
+                  name="confusing_details"
+                  rows="3"
+                  placeholder="Share a quick note about any wording or missing topics..."
+                  aria-describedby="confusing-details-error"
+                ></textarea>
+                <p class="field-error" id="confusing-details-error" role="alert" hidden></p>
+              </div>
+
+              <fieldset class="form-group" id="length-fieldset" aria-describedby="length-error">
+                <legend>How long did the draft feel? (1 to 5 scale) <span class="req-tag">(required)</span></legend>
+                <div class="scale-row">
+                  <label class="scale-option">
+                    <input type="radio" name="draft_length" value="1">
+                    <span class="scale-num">1</span>
+                    <span class="scale-desc">Too short</span>
+                  </label>
+                  <label class="scale-option">
+                    <input type="radio" name="draft_length" value="2">
+                    <span class="scale-num">2</span>
+                    <span class="scale-desc">&nbsp;</span>
+                  </label>
+                  <label class="scale-option">
+                    <input type="radio" name="draft_length" value="3">
+                    <span class="scale-num">3</span>
+                    <span class="scale-desc">About right</span>
+                  </label>
+                  <label class="scale-option">
+                    <input type="radio" name="draft_length" value="4">
+                    <span class="scale-num">4</span>
+                    <span class="scale-desc">&nbsp;</span>
+                  </label>
+                  <label class="scale-option">
+                    <input type="radio" name="draft_length" value="5">
+                    <span class="scale-num">5</span>
+                    <span class="scale-desc">Too long</span>
+                  </label>
+                </div>
+                <p class="field-error" id="length-error" role="alert" hidden></p>
+              </fieldset>
+
+              <div class="form-group">
+                <label for="extra-habits">Any other light-related sleep habits we should ask about? (optional)</label>
+                <textarea
+                  id="extra-habits"
+                  name="extra_habits"
+                  rows="2"
+                  placeholder="For example: hallway lights, alarm clocks, or roommates' lamps..."
+                ></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-full">Send draft feedback</button>
+
+              <p class="privacy-inline">Voluntary. Skip anything you want. We only share combined results.</p>
+
+              <div class="form-status" id="feedback-status" role="status" aria-live="polite" hidden></div>
+            </form>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. RESULTS (PLACEHOLDER) -->
+    <section class="section section-alt" id="results" aria-labelledby="results-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Results</p>
+          <h2 id="results-title">Results coming soon</h2>
+          <p class="section-lead">
+            Our survey has not opened yet, so we have <strong>no data yet</strong>. Participant count and averages are <strong>[to be determined]</strong>.
+          </p>
+        </div>
+
+        <div class="card-grid cols-2 reveal">
+          <figure class="chart-placeholder">
+            <div class="chart-header">
+              <h3>Students who reduce light vs. do not</h3>
+              <span class="tbd-pill">Data: [to be determined]</span>
+            </div>
+            <div class="chart-empty-frame">
+              <svg viewBox="0 0 280 140" class="empty-chart-svg" role="img" aria-label="Empty chart placeholder for comparing students who reduce light versus students who do not. No data yet.">
+                <line x1="32" y1="20" x2="32" y2="115" stroke="currentColor" stroke-opacity="0.35" stroke-width="2"/>
+                <line x1="32" y1="115" x2="256" y2="115" stroke="currentColor" stroke-opacity="0.35" stroke-width="2"/>
+                <rect x="68" y="54" width="56" height="61" rx="4" fill="none" stroke="#8FB4E3" stroke-opacity="0.55" stroke-width="2" stroke-dasharray="5 4"/>
+                <rect x="164" y="54" width="56" height="61" rx="4" fill="none" stroke="#F2A541" stroke-opacity="0.55" stroke-width="2" stroke-dasharray="5 4"/>
+                <text x="96" y="132" text-anchor="middle" fill="currentColor" font-size="10" font-family="Inter, sans-serif">Reduce light</text>
+                <text x="192" y="132" text-anchor="middle" fill="currentColor" font-size="10" font-family="Inter, sans-serif">Do not reduce</text>
+                <text x="144" y="34" text-anchor="middle" fill="currentColor" opacity="0.85" font-size="11" font-family="Inter, sans-serif">[Results coming soon]</text>
+              </svg>
+            </div>
+            <figcaption>Empty chart frame reserved for comparing sleep ratings between the two student groups.</figcaption>
+          </figure>
+
+          <figure class="chart-placeholder">
+            <div class="chart-header">
+              <h3>Light sources and sleep</h3>
+              <span class="tbd-pill">Data: [to be determined]</span>
+            </div>
+            <div class="chart-empty-frame">
+              <svg viewBox="0 0 280 140" class="empty-chart-svg" role="img" aria-label="Empty chart placeholder for light sources such as TV, LED color, nightlight, screens, and morning sun. No data yet.">
+                <line x1="32" y1="20" x2="32" y2="115" stroke="currentColor" stroke-opacity="0.35" stroke-width="2"/>
+                <line x1="32" y1="115" x2="256" y2="115" stroke="currentColor" stroke-opacity="0.35" stroke-width="2"/>
+                <line x1="32" y1="50" x2="256" y2="50" stroke="currentColor" stroke-opacity="0.15" stroke-dasharray="4 4"/>
+                <line x1="32" y1="82" x2="256" y2="82" stroke="currentColor" stroke-opacity="0.15" stroke-dasharray="4 4"/>
+                <text x="58" y="132" text-anchor="middle" fill="currentColor" font-size="9.5" font-family="Inter, sans-serif">TV</text>
+                <text x="100" y="132" text-anchor="middle" fill="currentColor" font-size="9.5" font-family="Inter, sans-serif">LED</text>
+                <text x="144" y="132" text-anchor="middle" fill="currentColor" font-size="9.5" font-family="Inter, sans-serif">Nightlight</text>
+                <text x="192" y="132" text-anchor="middle" fill="currentColor" font-size="9.5" font-family="Inter, sans-serif">Screens</text>
+                <text x="236" y="132" text-anchor="middle" fill="currentColor" font-size="9.5" font-family="Inter, sans-serif">Sun</text>
+                <text x="144" y="72" text-anchor="middle" fill="currentColor" opacity="0.8" font-size="11" font-family="Inter, sans-serif">[Results coming soon]</text>
+              </svg>
+            </div>
+            <figcaption>Empty chart frame reserved for showing how different light sources relate to sleep ratings.</figcaption>
+          </figure>
+        </div>
+
+        <div class="how-show-box reveal">
+          <h3>How we'll show results</h3>
+          <p>
+            Once the survey closes, we will combine all answers into group percentages and simple bar graphs. No individual answers will ever be shown.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. TIPS FOR BETTER SLEEP (LOW-COST) -->
+    <section class="section" id="tips" aria-labelledby="tips-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Tips for better sleep</p>
+          <h2 id="tips-title">Simple, low-cost ideas to try</h2>
+          <p class="section-lead">
+            These are general ideas from existing sleep research, not medical advice. We will update this list after we analyze our Gallaudet survey results.
+          </p>
+        </div>
+
+        <div class="tips-grid reveal">
+          <article class="tip-card">
+            <span class="card-icon" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+                <path d="M4 4h16M5 4v16h5V4M14 4v16h5V4" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+              </svg>
+            </span>
+            <h3>Draw or block curtains</h3>
+            <p>Close blinds tightly at night or hang dark curtains to block streetlamps and early morning sun.</p>
+          </article>
+
+          <article class="tip-card">
+            <span class="card-icon" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+                <path d="M3 10c0-2 3-3 9-3s9 1 9 3v3c0 2-2.5 3.5-5 3.5-1.8 0-2.8-1-4-1s-2.2 1-4 1c-2.5 0-5-1.5-5-3.5v-3Z" stroke="currentColor" stroke-width="1.8"/>
+              </svg>
+            </span>
+            <h3>Wear an eye mask</h3>
+            <p>A soft sleep mask blocks light even if a roommate stays up studying or light leaks under the door.</p>
+          </article>
+
+          <article class="tip-card">
+            <span class="card-icon" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+                <rect x="3" y="5" width="18" height="12" rx="2" stroke="currentColor" stroke-width="1.8"/>
+                <path d="M9 21h6M12 17v4M4 4l16 14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <h3>Switch off the TV</h3>
+            <p>Turn off the TV before falling asleep instead of leaving it flashing all night.</p>
+          </article>
+
+          <article class="tip-card">
+            <span class="card-icon" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+                <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.8"/>
+                <path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <h3>Cover or unplug small LEDs</h3>
+            <p>Use a small piece of dark tape over charger dots, power strips, or router lights.</p>
+          </article>
+
+          <article class="tip-card">
+            <span class="card-icon" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+                <rect x="7" y="3" width="10" height="18" rx="2" stroke="currentColor" stroke-width="1.8"/>
+                <path d="M11 18h2M2 4l20 16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <h3>Avoid bright screens before bed</h3>
+            <p>Dim your phone or laptop and put screens away 30 to 60 minutes before sleep when possible.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. PRIVACY AND ETHICS -->
+    <section class="section section-alt" id="privacy" aria-labelledby="privacy-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Privacy and ethics</p>
+          <h2 id="privacy-title">How we protect participants</h2>
+        </div>
+
+        <div class="privacy-grid reveal">
+          <div class="privacy-item">
+            <h3>Anonymous &amp; no personal details</h3>
+            <p>The survey does not ask for your name, student ID, or anything that identifies you.</p>
+          </div>
+          <div class="privacy-item">
+            <h3>Voluntary &amp; skip any question</h3>
+            <p>Taking part is your choice. You can skip any question or stop at any time.</p>
+          </div>
+          <div class="privacy-item">
+            <h3>Combined results only</h3>
+            <p>We will only report group totals and averages, never one person's answers.</p>
+          </div>
+          <div class="privacy-item">
+            <h3>Pending ethical review</h3>
+            <p>Our survey launch is pending tutor advice on ethical approval before data collection begins.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 12. ABOUT THE TEAM -->
+    <section class="section" id="team" aria-labelledby="team-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">About the team</p>
+          <h2 id="team-title">STM 403-01/02 Senior Capstone</h2>
+          <p class="section-lead">Gallaudet University &bull; Both team members research the topic and present the final project.</p>
+        </div>
+
+        <div class="card-grid cols-2 reveal">
+          <article class="team-card">
+            <div class="avatar" aria-hidden="true">KHW</div>
+            <div>
+              <h3>Keanu Herzig Wilcox</h3>
+              <p class="role-label">Survey &amp; Data Analysis</p>
+              <p>Develops and distributes the student survey, organizes responses, and analyzes the data. Also conducts background research and co-presents the project.</p>
+            </div>
+          </article>
+
+          <article class="team-card">
+            <div class="avatar" aria-hidden="true">MH</div>
+            <div>
+              <h3>Maxwell Harris</h3>
+              <p class="role-label">Website, Graphs &amp; Poster</p>
+              <p>Builds the project website, designs the charts and graphs, and creates the capstone poster. Also conducts background research and co-presents the project.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 13. REFERENCES -->
+    <section class="section section-alt" id="references" aria-labelledby="refs-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">References</p>
+          <h2 id="refs-title">Sources cited (APA style)</h2>
+        </div>
+
+        <ol class="ref-list reveal">
+          <li id="ref-huberman">Huberman, A. (2023, January 24). Using light for health. <em>Huberman Lab</em>.</li>
+          <li id="ref-kim">Kim, D., &amp; Katsanis, J. S. (2017). Effect of color light stimulation using LED on sleep induction time. <em>PMC</em>.</li>
+          <li id="ref-nasa">NASA. (n.d.). Sleep-enhancing light.</li>
+          <li id="ref-nhlbi">NHLBI in the Press. (2022, March 14). Study: Sleeping with even a small amount of light could harm heart health.</li>
+          <li id="ref-sargent">Sargent, A. L. (2017). <em>Screen time and sleep condition among selected college students</em>. Minnesota State University, Mankato.</li>
+          <li id="ref-shook">Shook, S. (2022). <em>The science of sleep</em>. University of Hawai'i open access textbook.</li>
+          <li id="ref-sparks">Sparks, S. D. (2013, December 10). 'Blue light' may impair students' sleep, studies say. <em>Education Week</em>.</li>
+          <li id="ref-stone">Stone, W. (2022, April 1). Sleeping with even a little light can be unhealthy, study finds. <em>NPR</em>.</li>
+          <li id="ref-suni">Suni, E. (2026, June 15). Light and sleep: Effects on sleep quality. <em>Sleep Foundation</em>.</li>
+          <li id="ref-sweeney">Sweeney, M. R., et al. (2023). Exposure to indoor light at night in relation to multiple dimensions of sleep health. <em>Sleep</em>.</li>
+          <li id="ref-zhao">Zhao, C., et al. (2025). Light therapy for sleep disorders in shift workers: A systematic review and meta-analysis. <em>Scientific Reports</em>.</li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <!-- 14. FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <p class="footer-title">Does Light Influence Sleep?</p>
+        <p class="footer-sub">Gallaudet University &bull; STM 403-01/02 Senior Capstone Project</p>
+      </div>
+      <p class="footer-disclaimer">Preliminary student research, not medical advice.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
